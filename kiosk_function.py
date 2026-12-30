@@ -37,6 +37,8 @@ def find_menu(menus, choice):
 
 # TODO 3. add_to_cart : 고른 메뉴를 장바구니에 담는다
 
+def add_to_cart():
+    return cart.append({"name": selected["name"], "price": selected["price"], "count": count})
 
 
 
@@ -77,7 +79,7 @@ while True:
         continue
 
 
-    cart.append({"name": selected["name"], "price": selected["price"], "count": count})
+    add_to_cart()
 
 
 if len(cart) == 0:
