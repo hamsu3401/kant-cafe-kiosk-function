@@ -46,7 +46,15 @@ def add_to_cart():
     
 # TODO 4. calc_total : 장바구니의 합계를 구한다
 
+def calc_total():
 
+    total = 0
+    for item in cart:
+        total += item["price"] * item["count"]
+    
+    print(f"합계: {total}원")
+    
+    return total
     
 
 
@@ -91,11 +99,10 @@ else:
         amount = item["price"] * item["count"]
         print(f"{item['name']} x {item['count']} = {amount}원")
 
-    total = 0
-    for item in cart:
-        total += item["price"] * item["count"]
 
-    print(f"합계: {total}원")
+    total = calc_total()
+
+
     if total >= 10000:
         discount = total * 10 // 100
         total -= discount
